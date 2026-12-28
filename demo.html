@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo - loveproof.in</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#fff5f7;color:#3b0a17;line-height:1.5}
+.bar{background:#be123c;color:#fff;text-align:center;padding:10px 16px;font-weight:700}
+main{max-width:520px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #fecdd3;border-radius:14px;padding:20px;margin-top:16px}
+h1{font-size:1.4rem}h2{font-size:1.15rem;margin-top:0}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#e11d48;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;margin-top:10px}
+.muted{color:#7f4a57;font-size:.9rem}
+.cert{border:3px double #be123c;border-radius:10px;padding:24px 12px;text-align:center;position:relative;overflow:hidden}
+.mark{position:absolute;top:42%;left:-10%;width:120%;transform:rotate(-20deg);font-size:1.6rem;font-weight:800;color:rgba(190,18,60,.28);pointer-events:none}
+a{color:#be123c}
+footer{text-align:center;padding:24px 16px}
+</style>
+</head>
+<body>
+<div class="bar">DEMO ONLY. No account, no payment, nothing is saved.</div>
+<main>
+<h1>How loveproof.in will work</h1>
+<p class="muted">Sample names are used. Registration is not open yet.</p>
+<div class="card" id="box" aria-live="polite"></div>
+<div class="card">
+<h2>Planned pricing</h2>
+<p>Account: ₹149<br>Check a bond: ₹499<br>End a bond: Free</p>
+</div>
+</main>
+<footer class="muted">
+<a href="/">Home</a><br>
+Write to help@loveproof.in<br>
+Sole proprietorship of Amardeep Sehrawat, Village Mathedi, Muzaffarnagar, Uttar Pradesh 251201
+</footer>
+<script>
+var steps = [
+ ["1. Create account","Partner A (sample), 18+. Accepts Terms and data consent.","Continue (demo)"],
+ ["2. Account fee ₹149","This is a demo. No money is taken.","Demo payment"],
+ ["3. Face liveness check","The camera does not open in this demo.","Show sample result: Passed"],
+ ["4. Invite partner","A single-use link, valid for 72 hours, goes to Partner B.","Show Partner B accepting"],
+ ["5. Both consent","Partner B (sample) completes the same checks and agrees.","Show sample certificate"],
+ ["6. Sample certificate",'<div class="cert"><div class="mark">SAMPLE - NOT VALID</div><h2>Relationship Record</h2><p>Partner A &amp; Partner B</p><p class="muted">Record ID: DEMO-0000</p></div>',"Next: check a bond"],
+ ["7. Check a bond ₹499","Sample result: this person has 1 past record. Partner details are never shown.","Start again"]
+];
+var i = 0;
+function show(){
+  var s = steps[i];
+  var box = document.getElementById("box");
+  box.innerHTML = "<h2>" + s[0] + "</h2><div>" + s[1] + "</div><button>" + s[2] + "</button>";
+  box.querySelector("button").onclick = function(){ i = (i + 1) % steps.length; show(); };
+}
+show();
+</script>
+</body>
+</html>
